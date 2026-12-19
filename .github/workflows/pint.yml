@@ -2,6 +2,10 @@ name: Check & fix styling
 
 on: [push]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   php-cs-fixer:
     runs-on: ubuntu-latest
